@@ -1,18 +1,28 @@
 package main
 
 import (
+	"santrikoding/backend-api/config"
+
 	"github.com/gin-gonic/gin"
 )
 
 func main() {
+
+	//load config .env
+	config.LoadEnv()
+
+	//inisialiasai Gin
 	router := gin.Default()
 
+	//membuat route dengan method GET
 	router.GET("/", func(c *gin.Context) {
-		
+
+		//return response JSON
 		c.JSON(200, gin.H{
-			"message": "Hello, Hacker Ezy",
+			"message": "Hello Hacker Ezy!",
 		})
 	})
 
-	router.Run(":3000")
+	//mulai server
+	router.Run(":" + config.GetEnv("APP_PORT", "3000"))
 }
